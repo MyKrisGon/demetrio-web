@@ -14,7 +14,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WHATSAPP = "523334978179"
 SITE = "https://demetrio.mx"
-CSS_V = "5"
+CSS_V = "6"
 
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -285,7 +285,7 @@ def main():
         d = os.path.join(ROOT, "djs", dj["slug"])
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(profile(dj))
-    urls = [f"{SITE}/", f"{SITE}/djs/"] + [f"{SITE}/djs/{d['slug']}/" for d in djs]
+    urls = [f"{SITE}/", f"{SITE}/en/", f"{SITE}/djs/"] + [f"{SITE}/djs/{d['slug']}/" for d in djs]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
          "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
