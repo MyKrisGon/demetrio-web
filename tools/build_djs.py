@@ -14,7 +14,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WHATSAPP = "523334978179"
 SITE = "https://demetrio.mx"
-CSS_V = "6"
+CSS_V = "7"
 
 e = lambda s: html.escape(str(s), quote=True)
 

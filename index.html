@@ -70,7 +70,7 @@
  }
 }
 </script>
-<link rel="stylesheet" href="/assets/css/site.css?v=6">
+<link rel="stylesheet" href="/assets/css/site.css?v=7">
 <script src="/assets/js/analytics.js?v=2" defer></script>
 </head>
 <body>
@@ -212,7 +212,7 @@
     </div>
     <div class="reels">
         <figure class="reel"><video muted loop playsinline preload="none" poster="assets/video/envivo-1.jpg" aria-label="Video de un evento de Demetrio: instalaciones de luz en un venue"><source src="assets/video/envivo-1.mp4" type="video/mp4"></video></figure>
-        <figure class="reel"><video muted loop playsinline preload="none" poster="assets/video/envivo-2.jpg" aria-label="Video de un evento de Demetrio: túnel de luces"><source src="assets/video/envivo-2.mp4" type="video/mp4"></video></figure>
+        <figure class="reel reel-feature"><video muted loop playsinline preload="none" poster="assets/video/noche-demetrio.jpg" aria-label="Video de una noche Demetrio: DJ en cabina y gente bailando en una fiesta de blanco"><source src="assets/video/noche-demetrio-loop.mp4" type="video/mp4"></video><button type="button" class="reel-sound" data-full="assets/video/noche-demetrio.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Ver con sonido</button></figure>
         <figure class="reel"><video muted loop playsinline preload="none" poster="assets/video/envivo-3.jpg" aria-label="Video de un evento de Demetrio: escenario y luces"><source src="assets/video/envivo-3.mp4" type="video/mp4"></video></figure>
     </div>
   </div>
@@ -656,10 +656,18 @@
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var paused = reduce, visible = false;
     function sync(){
-      vids.forEach(function(v){ if(visible && !paused){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } else { v.pause(); } });
+      vids.forEach(function(v){ if(v.dataset.full){ if(!visible) v.pause(); return; } if(visible && !paused){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } else { v.pause(); } });
       btn.textContent = paused ? 'Reproducir videos' : 'Pausar videos';
       btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
     }
+    sec.querySelectorAll('.reel-sound').forEach(function(b){
+      b.addEventListener('click', function(){
+        var v = b.parentNode.querySelector('video');
+        v.dataset.full = '1'; v.loop = false; v.muted = false; v.controls = true;
+        v.src = b.getAttribute('data-full'); b.hidden = true;
+        var p = v.play(); if(p && p.catch) p.catch(function(){});
+      });
+    });
     btn.addEventListener('click', function(){ paused = !paused; sync(); });
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(es){ visible = es[0].isIntersecting; sync(); }, {threshold: 0.25}).observe(sec);
